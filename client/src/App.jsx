@@ -9,6 +9,7 @@ import MyPostedJobs from './pages/MyPostedJobs';
 import MyBids from './pages/MyBids';
 import BidRequests from './pages/BidRequests';
 import JobDetail from './pages/JobDetail';
+import Footer from './components/Footer';
 import { Button } from './components/ui/button';
 import { useAuth } from './context/AuthContext';
 import { useNavigate } from 'react-router-dom';
@@ -57,6 +58,7 @@ const AppContent = () => {
         <Route path="/job/:id" element={<JobDetail />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <Footer />
     </>
   );
 };
