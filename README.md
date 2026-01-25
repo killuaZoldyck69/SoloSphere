@@ -1,6 +1,6 @@
 # SoloSphere - Micro Job Marketplace
 
-A full-stack MERN application for posting and bidding on micro-jobs. Built with React (Vite), Express.js, MongoDB, and Firebase Authentication.
+A full-stack MERN application for posting and bidding on micro-jobs. Built with React (Vite), Express.js, MongoDB, and Firebase Authentication. SoloSphere connects clients with freelancers for tasks like Web Design, Development, Writing, and more.
 
 ## Project Structure
 
@@ -30,16 +30,19 @@ SoloSphere/
 ### Server Setup
 
 1. Navigate to the server directory:
+
 ```bash
 cd server
 ```
 
 2. Install dependencies:
+
 ```bash
 npm install
 ```
 
 3. Create a `.env` file (copy from `.env.example`):
+
 ```env
 MONGODB_URI=your-mongodb-connection-string
 JWT_SECRET=your-secret-key
@@ -51,6 +54,7 @@ CLIENT_URL=http://localhost:5173
 ```
 
 4. Start the server:
+
 ```bash
 npm start
 # or for development with auto-reload
@@ -60,16 +64,19 @@ npm run dev
 ### Client Setup
 
 1. Navigate to the client directory:
+
 ```bash
 cd client
 ```
 
 2. Install dependencies:
+
 ```bash
 npm install
 ```
 
 3. Create a `.env` file (copy from `.env.example`):
+
 ```env
 VITE_API_URL=http://localhost:5000/api
 VITE_FIREBASE_API_KEY=your-firebase-api-key
@@ -81,6 +88,7 @@ VITE_FIREBASE_APP_ID=your-firebase-app-id
 ```
 
 4. Start the development server:
+
 ```bash
 npm run dev
 ```
@@ -88,16 +96,19 @@ npm run dev
 ## API Endpoints
 
 ### Authentication
+
 - `POST /api/jwt` - Exchange Firebase token for JWT (sets HttpOnly cookie)
 - `POST /api/jwt/logout` - Logout (clears cookie)
 
 ### Jobs
+
 - `POST /api/jobs` - Create a new job (protected)
 - `GET /api/jobs?category=...` - Get all jobs or filter by category
 - `GET /api/job/:id` - Get single job details with bids
 - `GET /api/my-jobs/:email` - Get jobs posted by a user
 
 ### Bids
+
 - `POST /api/bids` - Place a bid on a job (protected)
 - `GET /api/my-bids/:email` - Get bids made by a user
 - `PATCH /api/bid-status/:id` - Update bid status (Accept/Reject, protected)
@@ -105,6 +116,7 @@ npm run dev
 ## Technologies Used
 
 ### Frontend
+
 - React 18
 - Vite
 - React Router DOM v6
@@ -115,6 +127,7 @@ npm run dev
 - Shadcn UI
 
 ### Backend
+
 - Node.js
 - Express.js
 - MongoDB (Mongoose)
@@ -138,11 +151,13 @@ npm run dev
 The application uses a monorepo structure. To run both client and server:
 
 1. Start the server (from `server/` directory):
+
 ```bash
 npm start
 ```
 
 2. Start the client (from `client/` directory in a new terminal):
+
 ```bash
 npm run dev
 ```
