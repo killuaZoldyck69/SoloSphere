@@ -8,6 +8,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Home from "./pages/Home";
+import AllJobs from "./pages/AllJobs";
 import Login from "./pages/Login";
 import AddJob from "./pages/AddJob";
 import MyPostedJobs from "./pages/MyPostedJobs";
@@ -28,6 +29,7 @@ const AppContent = () => {
       <main className="flex-grow">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/jobs" element={<AllJobs />} />
           <Route path="/login" element={<Login />} />
           <Route
             path="/add-job"
@@ -96,6 +98,9 @@ const Navbar = () => {
             <div className="hidden md:flex gap-4">
               <Button variant="ghost" onClick={() => navigate("/")}>
                 Home
+              </Button>
+              <Button variant="ghost" onClick={() => navigate("/jobs")}>
+                All Jobs
               </Button>
               {user && (
                 <>
