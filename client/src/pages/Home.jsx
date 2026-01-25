@@ -31,6 +31,14 @@ const categories = [
 const Hero = () => {
   const navigate = useNavigate();
 
+  const { data: jobs = [] } = useQuery({
+    queryKey: ["jobs", "All"],
+    queryFn: async () => {
+      const res = await api.get("/jobs");
+      return res.data;
+    },
+  });
+
   return (
     <div className="relative overflow-hidden bg-background border-b">
       {/* Abstract Background Pattern */}
@@ -78,11 +86,7 @@ const Hero = () => {
         <div className="mt-12 flex items-center justify-center gap-8 text-sm text-muted-foreground">
           <div className="flex items-center gap-2">
             <div className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-            <span>1,200+ Active Jobs</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="h-2 w-2 rounded-full bg-blue-500 animate-pulse" />
-            <span>500+ Freelancers</span>
+            <span>{jobs.length}+ Active Jobs</span>
           </div>
         </div>
       </div>
@@ -146,7 +150,7 @@ const Home = () => {
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {jobs.map((job) => (
+                {jobs.slice(0, 6).map((job) => (
                   <Card
                     key={job._id}
                     className="group flex flex-col h-full hover:shadow-xl transition-all duration-300 border hover:border-primary/50 bg-card cursor-pointer overflow-hidden"
