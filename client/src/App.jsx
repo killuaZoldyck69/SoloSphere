@@ -132,8 +132,8 @@ const Navbar = () => {
                   <div className="relative h-10 w-10 rounded-full overflow-hidden border border-input">
                     {user.picture ? (
                       <img
-                        src={user.photoURL}
-                        alt={user.displayName}
+                        src={user.picture}
+                        alt={user.name}
                         className="h-full w-full object-cover"
                         referrerPolicy="no-referrer"
                       />

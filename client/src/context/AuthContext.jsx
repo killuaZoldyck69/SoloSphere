@@ -1,20 +1,21 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from "react";
 import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signInWithPopup,
   signOut as firebaseSignOut,
   onAuthStateChanged,
-} from 'firebase/auth';
-import { auth, googleProvider } from '../lib/firebase';
-import api from '../lib/axios';
+  updateProfile,
+} from "firebase/auth";
+import { auth, googleProvider } from "../lib/firebase";
+import api from "../lib/axios";
 
 const AuthContext = createContext(null);
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {
-    throw new Error('useAuth must be used within AuthProvider');
+    throw new Error("useAuth must be used within AuthProvider");
   }
   return context;
 };
@@ -29,7 +30,7 @@ export const AuthProvider = ({ children }) => {
         try {
           const idToken = await firebaseUser.getIdToken();
           // Exchange Firebase token for JWT
-          await api.post('/jwt', { idToken });
+          await api.post("/jwt", { idToken });
           setUser({
             email: firebaseUser.email,
             name: firebaseUser.displayName,
@@ -37,7 +38,7 @@ export const AuthProvider = ({ children }) => {
             uid: firebaseUser.uid,
           });
         } catch (error) {
-          console.error('Error exchanging token:', error);
+          console.error("Error exchanging token:", error);
           setUser(null);
         }
       } else {
@@ -53,18 +54,35 @@ export const AuthProvider = ({ children }) => {
     try {
       const result = await signInWithEmailAndPassword(auth, email, password);
       const idToken = await result.user.getIdToken();
-      await api.post('/jwt', { idToken });
+      await api.post("/jwt", { idToken });
       return { success: true };
     } catch (error) {
       return { success: false, error: error.message };
     }
   };
 
-  const signUp = async (email, password) => {
+  const signUp = async (email, password, name, photoURL) => {
     try {
-      const result = await createUserWithEmailAndPassword(auth, email, password);
+      const result = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password,
+      );
+
+      await updateProfile(result.user, {
+        displayName: name,
+        photoURL: photoURL,
+      });
+
+      setUser({
+        email: result.user.email,
+        name: name,
+        picture: photoURL,
+        uid: result.user.uid,
+      });
+
       const idToken = await result.user.getIdToken();
-      await api.post('/jwt', { idToken });
+      await api.post("/jwt", { idToken });
       return { success: true };
     } catch (error) {
       return { success: false, error: error.message };
@@ -75,7 +93,7 @@ export const AuthProvider = ({ children }) => {
     try {
       const result = await signInWithPopup(auth, googleProvider);
       const idToken = await result.user.getIdToken();
-      await api.post('/jwt', { idToken });
+      await api.post("/jwt", { idToken });
       return { success: true };
     } catch (error) {
       return { success: false, error: error.message };
@@ -85,7 +103,7 @@ export const AuthProvider = ({ children }) => {
   const signOut = async () => {
     try {
       await firebaseSignOut(auth);
-      await api.post('/jwt/logout');
+      await api.post("/jwt/logout");
       setUser(null);
       return { success: true };
     } catch (error) {
