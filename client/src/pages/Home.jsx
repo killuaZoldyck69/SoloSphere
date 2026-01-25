@@ -158,10 +158,15 @@ const Home = () => {
                   >
                     <CardHeader className="pb-4 space-y-4 bg-secondary/5">
                       <div className="flex justify-between items-start">
-                        <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-semibold flex items-center gap-1.5 border border-primary/10">
-                          <Briefcase className="w-3 h-3" />
-                          {job.category}
-                        </span>
+                        <div className="flex flex-wrap gap-2">
+                          <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-semibold flex items-center gap-1.5 border border-primary/10">
+                            <Briefcase className="w-3 h-3" />
+                            {job.category}
+                          </span>
+                          <span className="px-2 py-1 bg-secondary text-secondary-foreground rounded-md text-xs font-medium flex items-center border">
+                            {job.status || "Active"}
+                          </span>
+                        </div>
                         <span className="text-xs text-muted-foreground flex items-center gap-1 bg-background border px-2 py-1 rounded-md">
                           <Clock className="h-3 w-3" />
                           {new Date(
